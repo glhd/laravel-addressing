@@ -2,21 +2,19 @@
 
 namespace Galahad\LaravelAddressing\Entity;
 
-use CommerceGuys\Addressing\Subdivision\PatternType;
 use CommerceGuys\Addressing\Subdivision\Subdivision as BaseSubdivision;
 use Galahad\LaravelAddressing\Collection\SubdivisionCollection;
 
 /**
  * @property-read \Galahad\LaravelAddressing\Entity\Subdivision $parent
  * @property-read string $country_code
+ * @property-read string $id
  * @property-read string|null $locale
  * @property-read string $code
  * @property-read string|null $local_code
  * @property-read string $name
  * @property-read string|null $local_name
- * @property-read string|null $iso_code
  * @property-read string|null $postal_code_pattern
- * @property-read string $postal_code_pattern_type
  * @property-read \CommerceGuys\Addressing\Subdivision\Subdivision[] $children
  *
  * @mixin \CommerceGuys\Addressing\Subdivision\Subdivision
@@ -60,11 +58,6 @@ class Subdivision
 	{
 		return $this->subdivision->getPostalCodePattern()
 			?? $this->country->addressFormat()->getPostalCodePattern();
-	}
-
-	public function getPostalCodePatternType(): string
-	{
-		return $this->subdivision->getPostalCodePatternType() ?? PatternType::FULL;
 	}
 
 	public function getLocale(): string

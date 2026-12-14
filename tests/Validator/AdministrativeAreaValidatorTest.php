@@ -25,6 +25,21 @@ class AdministrativeAreaValidatorTest extends BaseValidatorTestCase
 		]));
 	}
 
+	public function test_iso_region_codes_from_commerceguys_v2()
+	{
+		foreach (['JP' => '13', 'KR' => '28', 'RO' => 'CJ', 'MX' => 'CMX', 'UZ' => 'TO'] as $country => $code) {
+			$this->assertTrue($this->performValidation([
+				'data' => ['country' => $country, 'state' => $code],
+				'rules' => ['state' => 'administrative_area_code:country'],
+			]), "{$country} {$code}");
+		}
+
+		$this->assertFalse($this->performValidation([
+			'data' => ['country' => 'RO', 'state' => 'Transylvania'],
+			'rules' => ['state' => 'administrative_area:country'],
+		]));
+	}
+
 	public function test_co_state_in_united_states()
 	{
 		$this->assertTrue($this->performValidation([
