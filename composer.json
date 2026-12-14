@@ -28,7 +28,7 @@
 		"illuminate/http": "^v7|^8|^9|^10|^11|^12|^13|14.x-dev|dev-master",
 		"illuminate/routing": "^v7|^8|^9|^10|^11|^12|^13|14.x-dev|dev-master",
 		"illuminate/validation": "^v7|^8|^9|^10|^11|^12|^13|14.x-dev|dev-master",
-		"commerceguys/addressing": "^v1.4",
+		"commerceguys/addressing": "^2.4",
 		"symfony/intl": "^v4.2|^v5.0|^v6.0|^7.0|^8.0",
 		"commerceguys/intl": "^v1.1",
 		"doctrine/collections": "^1.6.2"

@@ -5,6 +5,18 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+-   Upgraded to `commerceguys/addressing` v2.4.0. Many countries now use ISO region codes instead of
+    names (such as `13` for Tokyo), more countries have region lists, and postal code patterns changed
+    for CZ, EG, KZ, NG, NL, PE, PY, SK, and SV. Most per-state postal code prefixes were removed upstream,
+    so US and Brazilian postal codes are no longer checked against the state.
+-   Postal code patterns must now match the whole value, as in `commerceguys/addressing`
+
+### Removed
+
+-   `Subdivision::getPostalCodePatternType()`, because `commerceguys/addressing` v2 no longer has pattern types
+
 ## [4.0.0] - 2026-03-23
 
 ## [3.3.0] - 2024-07-22

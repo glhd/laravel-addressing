@@ -38,8 +38,7 @@ class SubdivisionEntityTest extends TestCase
 		$this->assertEquals($colorado->getLocalCode(), $colorado->local_code);
 		$this->assertEquals($colorado->getName(), $colorado->name);
 		$this->assertEquals($colorado->getLocalName(), $colorado->local_name);
-		$this->assertEquals($colorado->getIsoCode(), $colorado->iso_code);
+		$this->assertEquals($colorado->getId(), $colorado->id);
 		$this->assertEquals($colorado->getPostalCodePattern(), $colorado->postal_code_pattern);
-		$this->assertEquals($colorado->getPostalCodePatternType(), $colorado->postal_code_pattern_type);
 	}
 }

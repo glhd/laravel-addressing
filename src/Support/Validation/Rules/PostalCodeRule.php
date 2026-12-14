@@ -2,7 +2,6 @@
 
 namespace Galahad\LaravelAddressing\Support\Validation\Rules;
 
-use CommerceGuys\Addressing\Subdivision\PatternType;
 use Galahad\LaravelAddressing\Entity\Country;
 use Galahad\LaravelAddressing\Entity\Subdivision;
 use Illuminate\Contracts\Validation\Rule;
@@ -77,14 +76,11 @@ class PostalCodeRule implements Rule
 			? $this->administrative_area->getPostalCodePattern()
 			: $this->country->addressFormat()->getPostalCodePattern();
 
-		$pattern_type = $this->administrative_area
-			? $this->administrative_area->getPostalCodePatternType()
-			: PatternType::FULL;
-
-		if (PatternType::START === $pattern_type) {
-			return '/^'.$pattern.'/i';
+		if (! $pattern) {
+			return null;
 		}
 
-		return '/'.$pattern.'/i';
+		// Like commerceguys/addressing, the pattern must match the whole postal code
+		return '/^(?:'.$pattern.')$/i';
 	}
 }
